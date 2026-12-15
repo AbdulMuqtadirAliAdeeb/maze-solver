@@ -2,6 +2,8 @@
 const int IR_L = 2, IR_F = 3, IR_R = 4;          // LOW = wall detected
 const int ENA = 5, IN1 = 7, IN2 = 8, IN3 = 9, IN4 = 10, ENB = 6;
 const int SPEED = 150, TURN_MS = 400, STEP_MS = 250;
+const int EXIT_STEPS = 3;                        // open on all sides this many times = out
+int openCount = 0;
 
 void drive(int left, int right) {                 // sign = direction
   digitalWrite(IN1, left > 0);  digitalWrite(IN2, left < 0);
@@ -23,6 +25,11 @@ void setup() {
 }
 
 void loop() {
+  if (openCount >= EXIT_STEPS) return;            // finished, press reset to run again
+  bool allOpen = !wall(IR_L) && !wall(IR_F) && !wall(IR_R);
+  openCount = allOpen ? openCount + 1 : 0;
+  if (openCount >= EXIT_STEPS) return;
+
   if (!wall(IR_L)) {                              // prefer left
     move(-SPEED, SPEED, TURN_MS);
     move(SPEED, SPEED, STEP_MS);
