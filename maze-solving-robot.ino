@@ -1,5 +1,4 @@
 // Left-hand-rule maze solver: Arduino Uno, 3 digital IR sensors, L298N driver.
-// Change pins and timings to match your build.
 const int IR_L = 2, IR_F = 3, IR_R = 4;          // LOW = wall detected
 const int ENA = 5, IN1 = 7, IN2 = 8, IN3 = 9, IN4 = 10, ENB = 6;
 const int SPEED = 150, TURN_MS = 400, STEP_MS = 250;
